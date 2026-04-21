@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Ali Benabdenbi — Developer & Automation Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b12;
+    --surface: #0e1320;
+    --border: #1a2035;
+    --amber: #f5a623;
+    --amber-dim: #c47e10;
+    --teal: #00d4b8;
+    --text: #e8ecf4;
+    --muted: #6b7794;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4t5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5tvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAFVklEQVR4XpWWB67c2BUFb3g557T/hRo9/WUMZHlgr4Bg8Z4qQgQJlHI4A8SzFVrapvmTF9O7dmYRFZ60YiBhJRCgh1FYhiLAmdvX0CzTOpNE77ME0Zty/nWWzchDtiqrmQDeuv3powQ5ta2eN0FY0InkqDD73lT9c9lEzwUNqgFHs9VQce3TVClFCQrSTfOiYkVJQBmpbq2L6iZavPnAPcoU0dSw0SUTqz/GtrGuXfbyyBniKykOWQWGqwwMA7QiYAxi+IlPdqo+hYHnUt5ZPfnsHJyNiDtnpJyayNBkF6cWoYGAMY92ZBRzp3tJKMfGeIRoNk0IrTTlT//dzv/Md6GLEAIw0qoFhj3xAoAem0GehojPph8M/OvqIPAAAAAElFkSuQmCC");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(0px);
+  }
+
+  nav.scrolled {
+    border-color: var(--border);
+    background: rgba(8, 11, 18, 0.88);
+    backdrop-filter: blur(14px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.4rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: var(--bg) !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--amber-dim) !important; color: var(--bg) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,212,184,0.05) 0%, transparent 70%);
+    bottom: 0;
+    left: -50px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(245,166,35,0.3);
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 2rem;
+    border-radius: 2px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-name .highlight {
+    color: var(--amber);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+    color: var(--teal);
+    margin-top: 1.2rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 1.8rem;
+    font-size: 0.9rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--bg);
+    padding: 0.85rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--amber); }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 3rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--amber);
+    font-weight: 300;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    border-top: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.9rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(245,166,35,0.04);
+  }
+
+  .skill-tag.featured {
+    border-color: rgba(245,166,35,0.4);
+    color: var(--amber);
+    background: rgba(245,166,35,0.05);
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  /* FEATURED PROJECT */
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,166,35,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover { border-color: rgba(245,166,35,0.3); transform: translateY(-3px); }
+
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #0e1320 0%, #0b1018 100%);
+    border-color: rgba(245,166,35,0.2);
+  }
+
+  .project-card.featured::after {
+    content: 'LIVE PROJECT';
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--teal);
+    border: 1px solid rgba(0,212,184,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .project-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-card.featured .project-name {
+    font-size: 1.7rem;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .tag.highlight { border-color: rgba(245,166,35,0.4); color: var(--amber); }
+  .tag.teal { border-color: rgba(0,212,184,0.3); color: var(--teal); }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--amber);
+    font-size: 0.75rem;
+    text-decoration: none;
+    margin-top: 1.2rem;
+    letter-spacing: 0.05em;
+    transition: gap 0.2s;
+  }
+
+  .project-link:hover { gap: 0.7rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    border-top: 1px solid var(--border);
+  }
+
+  .exp-timeline {
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber), var(--border));
+  }
+
+  .exp-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    background: var(--amber);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 12px rgba(245,166,35,0.5);
+  }
+
+  .exp-date {
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .exp-company {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+  }
+
+  .exp-bullets li {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.8;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+  }
+
+  /* ── EDUCATION ── */
+  #education {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-top: 2rem;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--amber);
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    color: var(--amber);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.8rem;
+  }
+
+  .edu-projects {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 7rem 3rem;
+  }
+
+  .contact-mega {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--white);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-mega em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--amber);
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.2rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--teal);
+    border: 1px solid rgba(0,212,184,0.3);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 3rem;
+    background: rgba(0,212,184,0.04);
+  }
+
+  .availability-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse-teal 2s infinite;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-teal {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,184,0.4); }
+    50%       { box-shadow: 0 0 0 5px rgba(0,212,184,0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .project-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .project-card.featured .project-name { font-size: 1.3rem; }
+    .hero-stats { gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .projects-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">ALI<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for work · Montréal, QC</div>
+    <h1 class="hero-name">Mohamed Ali<br><span class="highlight">Benabdenbi</span></h1>
+    <p class="hero-title">Web & Mobile Developer — Automation Builder</p>
+    <p class="hero-desc">
+      I build full-stack web applications, Android apps, and automated business systems.
+      Currently shipping <strong style="color:var(--amber)">ClinicFlow Automation</strong> — a real-world patient communication platform for Canadian dental and physio clinics. Bilingual (FR/EN), based in Montréal.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">See My Work →</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Full Stack Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Languages & Frameworks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Live SaaS Product</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Developer who <em>ships</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a junior Web & Mobile Developer completing my AEC at <strong>Institut Teccart</strong> in Montréal. I don't just write code — I build systems that solve real problems. My background spans Android development, fullstack web (PHP/MySQL, ASP.NET, Node.js), workflow automation, and API integration.
+      </p>
+      <p>
+        Beyond coursework, I've built <strong>ClinicFlow Automation</strong> — a done-for-you communication platform targeting Canadian dental and physiotherapy clinics, using Twilio SMS, Google Calendar API, Hunter.io, and n8n automation pipelines.
+      </p>
+      <p>
+        I work fast, think independently, and thrive in environments where I'm given a problem and the freedom to solve it. Bilingual in French and English, motivated by impact, and available immediately.
+      </p>
+    </div>
+    <div class="reveal" style="animation-delay:0.1s">
+      <div style="margin-bottom:1.2rem;font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;">Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-tag featured">Java / Android Studio</div>
+        <div class="skill-tag featured">PHP / MySQL</div>
+        <div class="skill-tag featured">HTML / CSS / JS</div>
+        <div class="skill-tag featured">ASP.NET / C#</div>
+        <div class="skill-tag featured">n8n Automation</div>
+        <div class="skill-tag featured">REST APIs / JSON</div>
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">Node.js / MongoDB</div>
+        <div class="skill-tag">Git / GitHub</div>
+        <div class="skill-tag">SQL Server</div>
+        <div class="skill-tag">Twilio SMS</div>
+        <div class="skill-tag">Google APIs</div>
+        <div class="skill-tag">XML / JSON</div>
+        <div class="skill-tag">Jira / Excel</div>
+        <div class="skill-tag">Google Sheets</div>
+        <div class="skill-tag">Hunter.io / Snov.io</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Projects I've <em>built</em></h2>
+    </div>
+  </div>
+
+  <div class="project-grid">
+
+    <!-- FEATURED: ClinicFlow -->
+    <div class="project-card featured reveal">
+      <div class="project-number">01 / FEATURED</div>
+      <span class="project-icon">🏥</span>
+      <div class="project-name">ClinicFlow Automation</div>
+      <p class="project-desc">
+        A done-for-you patient communication platform for Canadian dental and physiotherapy clinics. Automates appointment reminders via SMS, reactivation campaigns for lapsed patients, and patient intake pipelines. Built entirely from scratch — market research, infrastructure, outreach, delivery.
+        <br><br>
+        Integrated: Google Calendar API, Twilio SMS, Hunter.io email enrichment, n8n workflow engine, Snov.io warmup, and a custom clinic tech-stack detection system across hundreds of clinics.
+      </p>
+      <div class="project-tags">
+        <span class="tag highlight">Live Product</span>
+        <span class="tag teal">n8n</span>
+        <span class="tag teal">Twilio</span>
+        <span class="tag">Google Calendar API</span>
+        <span class="tag">Hunter.io</span>
+        <span class="tag">Python</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Node.js</span>
+      </div>
+      <a href="https://clinicflowautomation.com" target="_blank" class="project-link">Visit clinicflowautomation.com →</a>
+    </div>
+
+    <!-- ORE Engine -->
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <div class="project-number">02</div>
+      <span class="project-icon">🔍</span>
+      <div class="project-name">ORE Engine</div>
+      <p class="project-desc">
+        Product research tool using web scraping, MongoDB, and REST API endpoints. Built a web crawler to extract and structure product data, designed scalable database schemas, and automated data cleaning workflows.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Web Scraping</span>
+        <span class="tag">REST API</span>
+      </div>
+    </div>
+
+    <!-- Data-Driven Web App -->
+    <div class="project-card reveal" style="transition-delay:0.15s">
+      <div class="project-number">03</div>
+      <span class="project-icon">📊</span>
+      <div class="project-name">Data-Driven Web App</div>
+      <p class="project-desc">
+        Full CRUD web application in ASP.NET using ADO.NET and DataReader. SQL Server backend with parameterized queries, GridView data binding, and structured information display.
+      </p>
+      <div class="project-tags">
+        <span class="tag">C# / ASP.NET</span>
+        <span class="tag">SQL Server</span>
+        <span class="tag">ADO.NET</span>
+        <span class="tag">WebForms</span>
+      </div>
+    </div>
+
+    <!-- Business Workflow Automation -->
+    <div class="project-card reveal" style="transition-delay:0.2s">
+      <div class="project-number">04</div>
+      <span class="project-icon">⚙️</span>
+      <div class="project-name">Business Workflow Automation</div>
+      <p class="project-desc">
+        Built automated pipelines for reporting and internal operations using n8n. External API integration with event-based triggers, eliminating repetitive manual tasks through process automation.
+      </p>
+      <div class="project-tags">
+        <span class="tag teal">n8n</span>
+        <span class="tag">APIs</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <!-- Android App -->
+    <div class="project-card reveal" style="transition-delay:0.25s">
+      <div class="project-number">05</div>
+      <span class="project-icon">📱</span>
+      <div class="project-name">Android Grocery App</div>
+      <p class="project-desc">
+        Native Android application with menus, navigation, simulated database, custom ArrayAdapter, and dialog components. Built with Java and Android Studio.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Android Studio</span>
+        <span class="tag">XML</span>
+        <span class="tag">SQLite</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title reveal">What I've <em>built &amp; done</em></h2>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2024 — Present</div>
+      <div class="exp-role">Founder &amp; Developer</div>
+      <div class="exp-company" style="color:var(--amber)">ClinicFlow Automation — clinicflowautomation.com</div>
+      <ul class="exp-bullets">
+        <li>Designed and built a full patient communication automation platform targeting 100+ Canadian dental and physiotherapy clinics — solo, from zero</li>
+        <li>Engineered an SMS appointment reminder pipeline using <strong style="color:var(--text)">Twilio</strong> and <strong style="color:var(--text)">Google Calendar API</strong>, with CSV patient intake and automated delivery logic</li>
+        <li>Built a clinic tech-stack detection system using <strong style="color:var(--text)">Python</strong> and web scraping to scan hundreds of clinic websites and identify automation gaps</li>
+        <li>Integrated <strong style="color:var(--text)">Hunter.io API</strong> with multiple discovery methods for email enrichment, and <strong style="color:var(--text)">n8n</strong> for workflow orchestration across the full pipeline</li>
+        <li>Managed full go-to-market: outreach infrastructure (Snov.io, Zoho Mail, TrulyInbox warmup), landing page on Netlify, and payment processing via Wave + Interac</li>
+        <li>Applied real-world email deliverability engineering: List-Unsubscribe headers, domain warmup sequencing, and send-volume management</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2023 — Aug 2025</div>
+      <div class="exp-role">Web &amp; Mobile Development Student</div>
+      <div class="exp-company">Institut Teccart — Montréal, QC</div>
+      <ul class="exp-bullets">
+        <li>Built a native <strong style="color:var(--text)">Android app</strong> (Java, Android Studio, XML) with full navigation, simulated database, custom ArrayAdapter, and dialog components</li>
+        <li>Developed a <strong style="color:var(--text)">PHP/MySQL</strong> student management system with full CRUD, secure form validation, and MVC architecture</li>
+        <li>Created a <strong style="color:var(--text)">C# / ASP.NET WebForms</strong> garage management app with GridView, SqlDataSource, and ADO.NET business logic</li>
+        <li>Built the <strong style="color:var(--text)">ORE Engine</strong> — a Node.js + MongoDB product research tool with web crawler, REST API, and automated data cleaning</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">2022 — 2024</div>
+      <div class="exp-role">Service &amp; Operations Roles</div>
+      <div class="exp-company">Subway (Montréal) · BIM (Maroc)</div>
+      <ul class="exp-bullets">
+        <li>Worked in high-volume environments while completing full-time developer training in parallel</li>
+        <li>Built the discipline to develop real technical projects outside working hours — ClinicFlow being the direct result</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title reveal">Academic <em>foundation</em></h2>
+
+  <div class="edu-card reveal">
+    <div class="edu-degree">AEC — Développement Web et Mobile</div>
+    <div class="edu-school">Institut Teccart · Montréal, QC · Expected Aug 2025</div>
+    <div class="edu-projects">
+      Formal training in full-stack web and mobile development. Key projects completed during program:
+      <br>
+      · Android Grocery App (Java, Android Studio, XML, simulated DB, ArrayAdapter, Dialogs)
+      <br>
+      · PHP Student Management System (CRUD, secure forms, MySQL, MVC architecture)
+      <br>
+      · ASP.NET Garage Management App (WebForms, GridView, SqlDataSource, C# business logic)
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="availability-badge">
+    <span class="availability-dot"></span>
+    Available immediately — open to full-time, part-time, or contract
+  </div>
+  <h2 class="contact-mega reveal">Let's build<br>something <em>together</em></h2>
+  <p class="contact-sub reveal">
+    I'm actively looking for developer opportunities in Montréal or remote. Whether it's a junior dev role, internship, or freelance project — let's talk.
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:m.aliben432@gmail.com" class="contact-item">
+      <span>✉</span> m.aliben432@gmail.com
+    </a>
+    <a href="tel:5149617077" class="contact-item">
+      <span>📞</span> 514-961-7077
+    </a>
+    <a href="https://clinicflowautomation.com" target="_blank" class="contact-item">
+      <span>🌐</span> clinicflowautomation.com
+    </a>
+  </div>
+  <a href="mailto:m.aliben432@gmail.com" class="btn-primary">Send Me a Message →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Mohamed Ali Benabdenbi</span>
+  <span>Montréal, QC · Available Immediately · FR / EN</span>
+</footer>
+
+<script>
+  // NAV scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = entry.target.style.transitionDelay || '0s';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav link scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
